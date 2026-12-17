@@ -5767,35 +5767,8 @@ export const defaultPrizeList = <IPrizeConfig[]>[
     "frequency": 1
   },
   {
-    "id": "002",
-    "name": "Giải nhì",
-    "sort": 2,
-    "isAll": false,
-    "count": 10,
-    "isUsedCount": 0,
-    "picture": {
-      "id": "1",
-      "name": "image_2",
-      "url": ""
-    },
-    "separateCount": {
-      "enable": true,
-      "countList": [
-        {
-          "id": "1",
-          "count": 10,
-          "isUsedCount": 0
-        }
-      ]
-    },
-    "desc": "Giải nhì",
-    "isShow": true,
-    "isUsed": false,
-    "frequency": 1
-  },
-  {
     "id": "003",
-    "name": "Giải nhất",
+    "name": "Giải nhì",
     "sort": 1,
     "isAll": false,
     "count": 5,
@@ -5815,17 +5788,17 @@ export const defaultPrizeList = <IPrizeConfig[]>[
         }
       ]
     },
-    "desc": "Giải nhất",
+    "desc": "Giải nhì",
     "isShow": true,
     "isUsed": false,
     "frequency": 1
   },
   {
     "id": "004",
-    "name": "Giải đặc biệt",
+    "name": "Giải nhất",
     "sort": 4,
     "isAll": false,
-    "count": 3,
+    "count": 1,
     "isUsedCount": 0,
     "picture": {
       "id": "3",
@@ -5839,20 +5812,10 @@ export const defaultPrizeList = <IPrizeConfig[]>[
           "id": "1",
           "count": 1,
           "isUsedCount": 0
-        },
-        {
-          "id": "2",
-          "count": 1,
-          "isUsedCount": 0
-        },
-        {
-          "id": "3",
-          "count": 1,
-          "isUsedCount": 0
         }
       ]
     },
-    "desc": "Giải đặc biệt",
+    "desc": "Giải nhất",
     "isShow": true,
     "isUsed": false,
     "frequency": 1
