@@ -450,12 +450,13 @@ const stopLottery = async () => {
     rollBall(0, 1)
 
     const windowSize = { width: window.innerWidth, height: window.innerHeight }
+    const luckyCardSize = { width: 820, height: 164 }
     luckyTargets.value.forEach((person: IPersonConfig, index: number) => {
         let cardIndex = selectCard(luckyCardList.value, tableData.value.length, person.id)
         luckyCardList.value.push(cardIndex)
         const totalLuckyCount=luckyTargets.value.length
         let item = objects.value[cardIndex]
-        const { xTable, yTable } = useElementPosition(item, rowCount.value,totalLuckyCount, { width: cardSize.value.width * 2, height: cardSize.value.height * 2 }, windowSize, index)
+        const { xTable, yTable } = useElementPosition(item, rowCount.value,totalLuckyCount, luckyCardSize, windowSize, index)
         new TWEEN.Tween(item.position)
             .to({
                 x: xTable,
@@ -464,7 +465,7 @@ const stopLottery = async () => {
             }, 1200)
             .easing(TWEEN.Easing.Exponential.InOut)
             .onStart(() => {
-                item.element = useElementStyle(item.element, person, cardIndex, patternList.value, patternColor.value, luckyColor.value, { width: cardSize.value.width * 2, height: cardSize.value.height * 2 }, textSize.value * 2, 'lucky')
+                item.element = useElementStyle(item.element, person, cardIndex, patternList.value, patternColor.value, luckyColor.value, luckyCardSize, textSize.value * 2, 'lucky')
             })
             .start()
             .onComplete(() => {

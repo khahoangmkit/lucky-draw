@@ -33,36 +33,49 @@
     cursor: default;
     color: #fff;
     font-family: 'Montserrat', sans-serif;
-    padding-left: 6px!important;
-    padding-right: 6px!important;
+    box-sizing: border-box;
+    padding: 16px 24px 16px 20px !important;
     //background-color: #0e2589!important;
     background: linear-gradient(45deg, #F05A22 50%, #FCB813 )!important;
     border: 5px solid #f5db79!important;
-    border-radius: 8px!important;
-    text-align: center;
+    border-radius: 12px!important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35)!important;
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 6px;
+    text-align: left;
+    overflow: hidden;
     &::before {
         background-color: linear-gradient(-45deg, #e81cff 0%, #40c9ff 100%);
         border: 1px solid linear-gradient(-45deg, #e81cff 0%, #40c9ff 100%);
     }
 
     .card-id {
-        position: absolute;
-        top: 3rem;
-        font-weight: 600;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        grid-column: 1;
+        grid-row: 1 / 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: stretch;
+        font-size: 2rem !important;
+        font-weight: 700;
+        border-right: 2px solid rgba(255, 255, 255, 0.45);
+        padding-right: 16px;
     }
 
     .card-name {
-        position: absolute;
-        font-size: 2.5rem!important;
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+        font-size: 2.25rem !important;
         //text-transform: uppercase;
-        top: 7rem;
-        left: 2px;
-        right: 2px;
-        line-height: unset!important;
+        line-height: 1.2 !important;
         font-weight: bold;
-        //white-space: nowrap;
+        white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         // -webkit-animation: tracking-in-expand-fwd 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) both;
@@ -71,9 +84,17 @@
     }
 
     .card-detail {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 1rem;
+        grid-column: 2;
+        grid-row: 2;
+        min-width: 0;
+        font-size: 1.25rem !important;
+        font-weight: 500;
+        line-height: 1.3 !important;
+        opacity: 0.95;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }

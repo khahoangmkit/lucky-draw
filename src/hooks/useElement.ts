@@ -59,36 +59,23 @@ export const useElementStyle = (element: any, person: IPersonConfig, index: numb
  */
 // TODO:不超过5个时：单行排列；超过5个时，6：上3下3；7：上3下4；8：上3下5；9：上4下5；10：上5下5
 export const useElementPosition = (element: any, count: number, totalCount: number, cardSize: { width: number, height: number }, windowSize: { width: number, height: number }, cardIndex: number) => {
-    let xTable = 0
-    let yTable = 0
-    const centerPosition = {
-        x: 0,
-        y: windowSize.height / 2 - cardSize.height / 2
-    }
-    // 有一行为偶数的特殊数量
-    const specialPosition = [2, 4, 7, 9]
-    // 不包含特殊值的 和 分两行中第一行为奇数值的
-    if (!specialPosition.includes(totalCount) || (totalCount > 5 && cardIndex < 5)) {
-        const index = cardIndex % 5
-        if (index == 0) {
-            xTable = centerPosition.x
-            yTable = centerPosition.y - Math.floor(cardIndex / 5) * (cardSize.height + 60)
-        }
-        else {
-            xTable = index % 2 === 0 ? Math.ceil(index / 2) * (cardSize.width + 100) : -Math.ceil(index / 2) * (cardSize.width + 100)
-            yTable = centerPosition.y - Math.floor(cardIndex / 5) * (cardSize.height + 60)
-        }
-    }
-    else {
-        const index = cardIndex % 5
-        if (index == 0) {
-            xTable = centerPosition.x + (cardSize.width + 100) / 2
-            yTable = centerPosition.y - Math.floor(cardIndex / 5) * (cardSize.height + 60)
-        }
-        else {
-            xTable = index % 2 === 0 ? Math.ceil(index / 2) * (cardSize.width + 100) + (cardSize.width + 100) / 2 : -(Math.ceil(index / 2) * (cardSize.width + 100)) + (cardSize.width + 100) / 2
-            yTable = centerPosition.y - Math.floor(cardIndex / 5) * (cardSize.height + 60)
-        }
-    }
+    const gapX = 64
+    const gapY = 30
+    const centerY = 20
+
+    const cols = totalCount <= 3 ? 1 : 2
+    const rows = Math.ceil(totalCount / cols)
+    const row = Math.floor(cardIndex / cols)
+    const col = cardIndex % cols
+
+    const isLastRow = row === rows - 1
+    const colsInThisRow = isLastRow && totalCount % cols !== 0 ? totalCount % cols : cols
+
+    const totalRowWidth = colsInThisRow * cardSize.width + (colsInThisRow - 1) * gapX
+    const totalHeight = rows * cardSize.height + (rows - 1) * gapY
+
+    const xTable = -totalRowWidth / 2 + cardSize.width / 2 + col * (cardSize.width + gapX)
+    const yTable = centerY + totalHeight / 2 - cardSize.height / 2 - row * (cardSize.height + gapY)
+
     return { xTable, yTable }
 }
